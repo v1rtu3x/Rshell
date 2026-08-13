@@ -1,19 +1,28 @@
 use std::process::Command;
+use std::env;
 
 pub fn execute(input: &str) {
     if let Some(args) = input.strip_prefix("echo ") {
         println!("{}", args);
-
     } else if let Some(command_name) = input.strip_prefix("type ") {
         handle_type(command_name);
-
-    } else {
+    } else if  input == "pwd" {
+        let path = env::current_dir().unwrap();
+        println!("{}", path.display());
+    } else if let Some(path) = input.strip_prefix("cd "){
+        if(path == "~"){
+            let home = env::var("HOME").unwrap();
+            env::set_current_dir(home).unwrap();
+        } else if (env::set_current_dir(path).is_err()) {
+            println!("cd: {}: No such file or directory", path);
+        }
+    }else {
         run_external(input);
     }
 }
 
 fn handle_type(command_name: &str) {
-    if ["exit", "echo", "type"].contains(&command_name) {
+    if ["exit", "echo", "type", "pwd", "cd"].contains(&command_name) {
         println!("{} is a shell builtin", command_name);
 
     } else if let Ok(path) = which::which(command_name) {

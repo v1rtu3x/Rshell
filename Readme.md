@@ -8,6 +8,8 @@ A small command-line shell written in Rust.
 * Built-in `exit` command
 * Built-in `echo` command
 * Built-in `type` command
+* Built-in `pwd` command
+* Built-in `cd` command
 * Finds external programs available in `PATH`
 * Runs external programs with arguments
 
@@ -150,5 +152,5 @@ cargo build --release
 The release executable will be located at:
 
 ```text
-target/release/rust-shell
+target/release/rshell
 ```
